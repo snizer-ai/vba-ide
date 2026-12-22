@@ -1639,6 +1639,17 @@ const VBA = (function () {
     return 12;
   }
 
+  let cellProvider = null;
+  function setCellProvider(fn) { cellProvider = fn; }
+  function makeRange(sheet, address) {
+    return { __vba: "object", __cls: "Range", sheet, address: String(address || "A1").toUpperCase().replace(/\$/g, "") };
+  }
+  function rangeText(range) {
+    if (!cellProvider) return "";
+    const v = cellProvider(range.sheet.name, range.address);
+    return v === undefined || v === null ? "" : toStr(v);
+  }
+
   // ---------- member resolution ----------
   function* memberGet(objv, name, env, rt) {
     const nameL = name.toLowerCase();
@@ -1652,6 +1663,11 @@ const VBA = (function () {
     }
     if (objv.__cls === "Document") {
       if (nameL === "name") return objv.entry.name;
+      throw new VBError(438, "Object doesn't support this property or method: " + name);
+    }
+    if (objv.__cls === "Range") {
+      if (nameL === "text" || nameL === "value" || nameL === "value2") return rangeText(objv);
+      if (nameL === "address") return objv.address;
       throw new VBError(438, "Object doesn't support this property or method: " + name);
     }
     if (objv.__cls === "Err") {
@@ -2216,6 +2232,10 @@ const VBA = (function () {
 
   function* memberCall(objv, name, args, env, rt) {
     const nameL = name.toLowerCase();
+    if (objv.__cls === "Document") {
+      if (nameL === "range") return makeRange(objv.entry, args.length ? args[0] : "A1");
+      throw new VBError(438, "Object doesn't support this property or method: " + name);
+    }
     if (objv.__cls === "Collection") {
       if (nameL === "item") return collItem(objv, args);
       if (nameL === "count") return objv.items.length;
@@ -3052,7 +3072,7 @@ const VBA = (function () {
   return {
     VBError, ParseError, ExitSignal, GotoSignal, ReturnSignal,
     tokenizeModule, parseModule, parseStatements, parseExpressionText,
-    createRuntime, makeFrameGen, makeFrameFromEvent, immediateGen, runSync,
+    createRuntime, makeFrameGen, makeFrameFromEvent, immediateGen, runSync, setCellProvider,
     execProcBody,
     compileCheck, fmtDisplay, typeNameOf,
     BUILTIN_NAMES, BUILTIN_CONSTS,
@@ -4900,6 +4920,12 @@ function ssOpenManager(kind) {
   render(); nameInput.focus();
 }
 function initSpreadsheet() {
+  VBA.setCellProvider((sheetName, address) => {
+    const p = ssParseRef(address);
+    if (!p) return '';
+    const cell = Spreadsheet.cells[ssKey(p.start.row, p.start.col)];
+    return cell ? cell.value : '';
+  });
   ssRenderGrid();
   $('ss-names-btn').addEventListener('click', () => ssOpenManager('names'));
   $('ss-tables-btn').addEventListener('click', () => ssOpenManager('tables'));

@@ -3005,7 +3005,7 @@ if (typeof window !== "undefined") window.VBA = VBA;
 "use strict";
 
 /* ---------- options & state ---------- */
-const Options = { autoCapitalize: true, tabWidth: 4, fontSize: 13, theme: "classic" };
+const Options = { autoCapitalize: true, autoComplete: true, tabWidth: 4, fontSize: 13, theme: "classic" };
 try { Object.assign(Options, JSON.parse(localStorage.getItem("vbawebide.options") || "{}")); } catch (e) { }
 function saveOptions() { localStorage.setItem("vbawebide.options", JSON.stringify(Options)); }
 function applyTheme() {
@@ -3249,6 +3249,21 @@ codeta.addEventListener("scroll", syncScroll);
 codeta.addEventListener("click", updateStatusPos);
 codeta.addEventListener("keyup", updateStatusPos);
 codeta.addEventListener("keydown", (e) => {
+  if (acDiv) {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const delta = e.key === "ArrowDown" ? 1 : -1;
+      acDiv._idx = (acDiv._idx + delta + acDiv._items.length) % acDiv._items.length;
+      highlightComplete();
+      return;
+    }
+    if (e.key === "Enter" || e.key === "Tab") {
+      e.preventDefault();
+      applyComplete(acDiv._items[acDiv._idx], acDiv._prefix, acDiv._pos);
+      return;
+    }
+    if (e.key === "Escape") { e.preventDefault(); closeAutocomplete(); return; }
+  }
   if (e.key === "Tab") {
     e.preventDefault();
     const s = codeta.selectionStart, en = codeta.selectionEnd;
@@ -3432,21 +3447,25 @@ function inferMembersBefore(text, pos) {
 }
 function openAutocomplete(memberList) {
   const pos = codeta.selectionStart;
+  closeAutocomplete();
   let items;
   const dotCtx = memberList || inferMembersBefore(codeta.value, pos);
   let prefix = "";
-  if (dotCtx) { items = dotCtx; }
-  else {
+  if (dotCtx) {
+    items = dotCtx;
+    const dm = /[A-Za-z_]\w*\.([A-Za-z_]\w*)$/.exec(codeta.value.slice(0, pos));
+    prefix = dm ? dm[1] : "";
+  } else {
     const wm = /[A-Za-z_]\w*$/.exec(codeta.value.slice(0, pos));
     prefix = wm ? wm[0].toLowerCase() : "";
     items = [...VBA_KEYWORDS].map(w => w.charAt(0).toUpperCase() + w.slice(1));
     for (const b of (VBA.BUILTIN_NAMES || [])) items.push(b);
     for (const m of Project.modules) for (const p of procsOf(m)) items.push(p.name);
   }
-  items = [...new Set(items)].filter(w => w.toLowerCase().startsWith((dotCtx ? "" : prefix)));
+  items = [...new Set(items)].filter(w => w.toLowerCase().startsWith(prefix.toLowerCase()));
   items.sort();
   if (!items.length) return;
-  showCompleteList(items.slice(0, 40), dotCtx ? "" : prefix, pos);
+  showCompleteList(items.slice(0, 40), prefix, pos);
 }
 let acDiv = null;
 function closeAutocomplete() { if (acDiv) { acDiv.remove(); acDiv = null; } }
@@ -3468,7 +3487,15 @@ function showCompleteList(items, prefix, pos) {
   });
   edscroll.style.position = "relative";
   edscroll.appendChild(acDiv);
-  acDiv._items = items; acDiv._idx = 0;
+  acDiv._items = items; acDiv._idx = 0; acDiv._prefix = prefix; acDiv._pos = pos;
+}
+function highlightComplete() {
+  if (!acDiv) return;
+  Array.from(acDiv.children).forEach((d, i) => {
+    const selected = i === acDiv._idx;
+    d.style.background = selected ? "#0a246a" : "";
+    d.style.color = selected ? "#fff" : "";
+  });
 }
 function applyComplete(word, prefix, pos) {
   if (prefix) codeta.value = codeta.value.slice(0, pos - prefix.length) + word + codeta.value.slice(pos);
@@ -3480,6 +3507,12 @@ function applyComplete(word, prefix, pos) {
   renderEditor(); markDirty();
 }
 document.addEventListener("click", (e) => { if (acDiv && !acDiv.contains(e.target)) closeAutocomplete(); });
+codeta.addEventListener("input", () => {
+  if (!Options.autoComplete) { closeAutocomplete(); return; }
+  const before = codeta.value.slice(0, codeta.selectionStart);
+  if (/[A-Za-z0-9_.]$/.test(before)) openAutocomplete();
+  else closeAutocomplete();
+});
 
 /* ---------- project tree ---------- */
 function updateTree() {
@@ -4341,6 +4374,7 @@ function openOptions() {
   d.innerHTML = '<div class="dlg-title"><span>Options</span><span class="x">\u00d7</span></div>' +
     '<div class="dlg-body">' +
     '<div class="chk"><input type="checkbox" id="opt-cap" ' + (Options.autoCapitalize ? "checked" : "") + " /><span>Auto-capitalize keywords (like the VBE)</span></div>" +
+    '<div class="chk"><input type="checkbox" id="opt-ac" ' + (Options.autoComplete ? "checked" : "") + " /><span>Enable code autocompletion</span></div>" +
     '<div class="opt-row"><span>Theme:</span><select id="opt-theme"><option value="classic"' + (Options.theme !== "vscode-dark" ? " selected" : "") + '>Classic</option><option value="vscode-dark"' + (Options.theme === "vscode-dark" ? " selected" : "") + '>VS Code Dark</option></select></div>' +
     '<div class="opt-row"><span>Tab width:</span><input type="number" id="opt-tab" min="1" max="8" value="' + Options.tabWidth + '" /></div>' +
     '<div class="opt-row"><span>Editor font size:</span><input type="number" id="opt-font" min="9" max="24" value="' + Options.fontSize + '" /> px</div>' +
@@ -4352,6 +4386,8 @@ function openOptions() {
   foot.querySelector("#opt-cancel").addEventListener("click", () => ov.remove());
   foot.querySelector("#opt-ok").addEventListener("click", () => {
     Options.autoCapitalize = d.querySelector("#opt-cap").checked;
+    Options.autoComplete = d.querySelector("#opt-ac").checked;
+    if (!Options.autoComplete) closeAutocomplete();
     Options.theme = d.querySelector("#opt-theme").value === "vscode-dark" ? "vscode-dark" : "classic";
     Options.tabWidth = Math.max(1, Math.min(8, +d.querySelector("#opt-tab").value || 4));
     Options.fontSize = Math.max(9, Math.min(24, +d.querySelector("#opt-font").value || 13));

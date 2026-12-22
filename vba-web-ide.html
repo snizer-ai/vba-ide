@@ -158,7 +158,9 @@
   #about-body { line-height: 1.5; user-select: text; }
   #about-body h3 { margin-bottom: 6px; }
   #about-body ul { margin: 6px 0 6px 18px; }
-  .split-v { width: 3px; cursor: col-resize; background: transparent; }
+  .split-v { width: 3px; cursor: col-resize; background: transparent; flex-shrink: 0; }
+  .split-h { height: 3px; cursor: row-resize; background: transparent; flex-shrink: 0; }
+  .split-v:hover, .split-h:hover { background: #0a246a; }
   body.theme-vscode-dark { background: #1e1e1e; color: #d4d4d4; color-scheme: dark; }
   body.theme-vscode-dark #menubar,
   body.theme-vscode-dark #toolbar,
@@ -302,6 +304,7 @@
           <textarea id="codeta" spellcheck="false" autocomplete="off" wrap="off"></textarea>
         </div>
       </div>
+      <div class="split-h" id="split-bottom"></div>
       <div id="bottom">
         <div id="bottom-tabs">
           <div class="btabs active" data-pane="immediate">Immediate</div>
@@ -323,6 +326,7 @@
         </div>
       </div>
     </div>
+    <div class="split-v" id="split-sheet"></div>
     <div id="spreadsheet">
       <div class="pane-title">Spreadsheet</div>
       <div id="ss-tools">
@@ -4569,6 +4573,28 @@ function importFile() {
     left.style.width = w + "px";
   });
   document.addEventListener("mouseup", () => { dragging = false; });
+})();
+(function () {
+  const split = $('split-bottom'), bottom = $('bottom');
+  let dragging = false, startY = 0, startHeight = 0;
+  split.addEventListener('mousedown', e => { dragging = true; startY = e.clientY; startHeight = bottom.offsetHeight; e.preventDefault(); });
+  document.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const max = Math.max(80, $('center').clientHeight - 120);
+    bottom.style.height = Math.max(80, Math.min(max, startHeight + startY - e.clientY)) + 'px';
+  });
+  document.addEventListener('mouseup', () => { dragging = false; });
+})();
+(function () {
+  const split = $('split-sheet'), sheet = $('spreadsheet');
+  let dragging = false, startX = 0, startWidth = 0;
+  split.addEventListener('mousedown', e => { dragging = true; startX = e.clientX; startWidth = sheet.offsetWidth; e.preventDefault(); });
+  document.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const max = Math.max(280, $('main').clientWidth - $('left').offsetWidth - 340);
+    sheet.style.width = Math.max(280, Math.min(max, startWidth + startX - e.clientX)) + 'px';
+  });
+  document.addEventListener('mouseup', () => { dragging = false; });
 })();
 
 /* ---------- sample project ---------- */

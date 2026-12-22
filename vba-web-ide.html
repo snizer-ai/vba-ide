@@ -1657,12 +1657,13 @@ const VBA = (function () {
 
   let cellProvider = null;
   function setCellProvider(fn) { cellProvider = fn; }
+  function rangeColName(col) { let s = ""; while (col) { const r = (col - 1) % 26; s = String.fromCharCode(65 + r) + s; col = Math.floor((col - 1) / 26); } return s; }
   function makeRange(sheet, address) {
     return { __vba: "object", __cls: "Range", sheet, address: String(address || "A1").toUpperCase().replace(/\$/g, "") };
   }
   function rangeText(range) {
     if (!cellProvider) return "";
-    const v = cellProvider(range.sheet.name, range.address);
+    const v = cellProvider(range.sheet ? range.sheet.name : null, range.address);
     return v === undefined || v === null ? "" : toStr(v);
   }
 
@@ -2195,6 +2196,12 @@ const VBA = (function () {
         if (!entry) throw new VBError(9, "Subscript out of range");
         return { __vba: "object", __cls: "Document", entry };
       }
+      if (nameL === "range") return makeRange(null, args.length ? args[0] : "A1");
+      if (nameL === "cells") {
+        const row = args.length ? intRound(toNum(args[0])) : 1, col = args.length > 1 ? intRound(toNum(args[1])) : 1;
+        if (row < 1 || col < 1) throw new VBError(9, "Subscript out of range");
+        return makeRange(null, rangeColName(col) + row);
+      }
       const b = BUILTINS[nameL];
       if (b === null && HOST_FUNCS.has(nameL)) {
         return yield { e: "host", kind: nameL, args };
@@ -2255,6 +2262,16 @@ const VBA = (function () {
     const nameL = name.toLowerCase();
     if (objv.__cls === "Document") {
       if (nameL === "range") return makeRange(objv.entry, args.length ? args[0] : "A1");
+      if (nameL === "cells") {
+        const row = args.length ? intRound(toNum(args[0])) : 1, col = args.length > 1 ? intRound(toNum(args[1])) : 1;
+        if (row < 1 || col < 1) throw new VBError(9, "Subscript out of range");
+        return makeRange(objv.entry, rangeColName(col) + row);
+      }
+      if (nameL === "select" || nameL === "activate") return undefined;
+      throw new VBError(438, "Object doesn't support this property or method: " + name);
+    }
+    if (objv.__cls === "Range") {
+      if (nameL === "select") return undefined;
       throw new VBError(438, "Object doesn't support this property or method: " + name);
     }
     if (objv.__cls === "Collection") {
@@ -2998,6 +3015,7 @@ const VBA = (function () {
     for (const k of Object.keys(BUILTIN_CONSTS)) known.add(k.toLowerCase());
     known.add("debug"); known.add("err"); known.add("me"); known.add("print");
     known.add("sheet"); known.add("sheets"); known.add("worksheets");
+    known.add("range"); known.add("cells");
     for (const m of mods) {
       for (const p of m.procs) known.add(p.name.toLowerCase());
       for (const v of m.vars) known.add(v.name.toLowerCase());
@@ -3533,8 +3551,8 @@ const MEMBER_MAP = {
 const EXCEL_MEMBER_MAP = {
   sheets: ["Name", "Range", "Cells", "Select", "Activate"],
   worksheets: ["Name", "Range", "Cells", "Select", "Activate"],
-  range: ["Address", "Value", "Select", "ClearContents"],
-  cells: ["Address", "Value", "Select", "ClearContents"],
+  range: ["Address", "Text", "Value", "Value2", "Select"],
+  cells: ["Address", "Text", "Value", "Value2", "Select"],
 };
 function inferMembersBefore(text, pos) {
   // find "X." before pos and infer X's type
@@ -3555,7 +3573,7 @@ function inferMembersBefore(text, pos) {
   }
   const pm = modByName(m[1]);
   if (pm) {
-    if (pm.kind === "doc") return ["Name"];
+    if (pm.kind === "doc") return pm.name.toLowerCase() === "thisworkbook" ? ["Name"] : ["Name", "Range", "Cells", "Select", "Activate"];
     return procsOf(pm).map(p => p.name);
   }
   return null;

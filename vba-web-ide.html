@@ -109,7 +109,7 @@
   .fn { color: #7f3f00; }
 
   /* ---------- bottom panes ---------- */
-  #bottom { height: 180px; min-height: 80px; border-top: 2px solid #808080; display: flex; flex-direction: column; background: #d4d0c8; }
+  #bottom { height: 180px; min-height: 80px; border-top: 2px solid #808080; display: flex; flex-direction: column; background: #d4d0c8; flex-shrink: 0; }
   #bottom-tabs { display: flex; gap: 1px; padding: 2px 4px 0; }
   .btabs { padding: 2px 12px; border: 1px solid #808080; border-bottom: none; background: #c9c5bd; cursor: default; }
   .btabs.active { background: #fff; font-weight: bold; position: relative; top: 1px; }
@@ -158,7 +158,124 @@
   #about-body { line-height: 1.5; user-select: text; }
   #about-body h3 { margin-bottom: 6px; }
   #about-body ul { margin: 6px 0 6px 18px; }
-  .split-v { width: 3px; cursor: col-resize; background: transparent; }
+  .split-v { width: 3px; cursor: col-resize; background: transparent; flex-shrink: 0; }
+  .split-h { height: 3px; cursor: row-resize; background: transparent; flex-shrink: 0; }
+  .split-v:hover, .split-h:hover { background-color: #0a246a; }
+  #split-sheet { width: 7px; background-color: #c9c5bd; background-image: linear-gradient(#808080, #808080); background-size: 2px 24px; background-position: center; background-repeat: no-repeat; border-left: 1px solid #fff; border-right: 1px solid #808080; }
+  #split-bottom { height: 7px; background-color: #c9c5bd; background-image: linear-gradient(#808080, #808080); background-size: 24px 2px; background-position: center; background-repeat: no-repeat; border-top: 1px solid #fff; border-bottom: 1px solid #808080; }
+  body.theme-vscode-dark #split-sheet,
+  body.theme-vscode-dark #split-bottom { background-color: #3c3c3c; border-color: #1e1e1e; }
+  body.theme-vscode-dark { background: #1e1e1e; color: #d4d4d4; color-scheme: dark; }
+  body.theme-vscode-dark #menubar,
+  body.theme-vscode-dark #toolbar,
+  body.theme-vscode-dark #tabbar,
+  body.theme-vscode-dark #edhead,
+  body.theme-vscode-dark #bottom,
+  body.theme-vscode-dark #statusbar,
+  body.theme-vscode-dark .pane { background: #252526; border-color: #3c3c3c; }
+  body.theme-vscode-dark .menu-btn { color: #d4d4d4; }
+  body.theme-vscode-dark .menu-btn:hover,
+  body.theme-vscode-dark .menu-btn.open,
+  body.theme-vscode-dark .menu-item:hover:not(.disabled),
+  body.theme-vscode-dark .tree-label.sel,
+  body.theme-vscode-dark .macro-item.sel { background: #094771; color: #fff; }
+  body.theme-vscode-dark .menu-drop { background: #252526; border-color: #3c3c3c; box-shadow: 2px 2px 6px rgba(0,0,0,.6); }
+  body.theme-vscode-dark .menu-item.disabled { color: #6a6a6a; }
+  body.theme-vscode-dark .menu-sep { background: #3c3c3c; border-bottom-color: #3c3c3c; }
+  body.theme-vscode-dark .tbtn { color: #d4d4d4; }
+  body.theme-vscode-dark .tbtn:hover:not(:disabled) { background: #3c3c3c; border-color: #3c3c3c; }
+  body.theme-vscode-dark .tbtn:active:not(:disabled) { background: #094771; border-color: #094771; }
+  body.theme-vscode-dark .tbtn:disabled { color: #6a6a6a; }
+  body.theme-vscode-dark .tsep { background: #3c3c3c; border-right-color: #3c3c3c; }
+  body.theme-vscode-dark .pane-title { background: #2d2d30; color: #d4d4d4; border-bottom-color: #3c3c3c; }
+  body.theme-vscode-dark #center { background: #1e1e1e; border-color: #3c3c3c; }
+  body.theme-vscode-dark #protree,
+  body.theme-vscode-dark #propsbody,
+  body.theme-vscode-dark #edwrap,
+  body.theme-vscode-dark #bottom-body,
+  body.theme-vscode-dark #macros-list { background: #1e1e1e; color: #d4d4d4; }
+  body.theme-vscode-dark .tree-label:hover { background: #2a2d2e; }
+  body.theme-vscode-dark .twisty,
+  body.theme-vscode-dark .gut-line { color: #6e7681; }
+  body.theme-vscode-dark .tree-dirty::after,
+  body.theme-vscode-dark .tab.dirty::after { color: #f14c4c; }
+  body.theme-vscode-dark .prop-row { border-bottom-color: #2d2d30; }
+  body.theme-vscode-dark .prop-name { background: #252526; border-right-color: #3c3c3c; }
+  body.theme-vscode-dark input,
+  body.theme-vscode-dark select { background: #1e1e1e; color: #d4d4d4; border-color: #3c3c3c; }
+  body.theme-vscode-dark #edhead select { background: #1e1e1e; color: #d4d4d4; border-color: #3c3c3c; }
+  body.theme-vscode-dark .opt-row input[type=number] { border-color: #3c3c3c; }
+  body.theme-vscode-dark .tab { background: #2d2d30; border-right-color: #3c3c3c; color: #969696; }
+  body.theme-vscode-dark .tab.active { background: #1e1e1e; color: #fff; }
+  body.theme-vscode-dark .btabs { background: #2d2d30; border-color: #3c3c3c; color: #969696; }
+  body.theme-vscode-dark .btabs.active { background: #1e1e1e; color: #fff; }
+  body.theme-vscode-dark #codepre { color: #d4d4d4; }
+  body.theme-vscode-dark #codeta { background: transparent; color: transparent; caret-color: #d4d4d4; }
+  body.theme-vscode-dark #gutter-wrap { background: #1e1e1e; border-right-color: #2d2d30; }
+  body.theme-vscode-dark .gut-line:hover { background: #2a2d2e; }
+  body.theme-vscode-dark .hl-cur { background: rgba(255,215,0,.12); border-color: #7a6400; }
+  body.theme-vscode-dark .kw { color: #569cd6; }
+  body.theme-vscode-dark .cm { color: #6a9955; }
+  body.theme-vscode-dark .st { color: #ce9178; }
+  body.theme-vscode-dark .nm { color: #b5cea8; }
+  body.theme-vscode-dark .fn { color: #dcdcaa; }
+  body.theme-vscode-dark #bottom { border-top-color: #3c3c3c; }
+  body.theme-vscode-dark #bottom-body { border-color: #3c3c3c; }
+  body.theme-vscode-dark .dbg-table th { background: #252526; color: #d4d4d4; border-bottom-color: #3c3c3c; }
+  body.theme-vscode-dark .dbg-table td { border-bottom-color: #2d2d30; }
+  body.theme-vscode-dark #watch-add { background: #1e1e1e; color: #d4d4d4; border-top-color: #3c3c3c; }
+  body.theme-vscode-dark #statusbar { border-top-color: #3c3c3c; }
+  body.theme-vscode-dark .status-cell { border-color: #3c3c3c; }
+  body.theme-vscode-dark .dlg-overlay { background: rgba(0,0,0,.55); }
+  body.theme-vscode-dark .dlg { background: #252526; border-color: #3c3c3c; color: #d4d4d4; }
+  body.theme-vscode-dark .dlg-title { background: #094771; color: #fff; }
+  body.theme-vscode-dark .btn { background: #3c3c3c; color: #d4d4d4; border-color: #5a5a5a #1e1e1e #1e1e1e #5a5a5a; }
+  body.theme-vscode-dark .btn:active { border-color: #1e1e1e #5a5a5a #5a5a5a #1e1e1e; }
+  body.theme-vscode-dark .btn.default { outline-color: #0e639c; }
+  body.theme-vscode-dark .dlg input[type=text],
+  body.theme-vscode-dark .dlg select { background: #1e1e1e; color: #d4d4d4; border-color: #3c3c3c; }
+  body.theme-vscode-dark [style*="ffffe1"] { background: #252526 !important; color: #d4d4d4; border-color: #3c3c3c !important; }
+  body.theme-vscode-dark [style*="ffffe1"] > div { color: #d4d4d4; }
+  body.theme-vscode-dark [style*="ffffe1"] > div[style*="0a246a"] { background: #094771 !important; color: #fff !important; }
+  body.theme-vscode-dark [style*="color:#555"] { color: #969696 !important; }
+  #spreadsheet { width: 360px; min-width: 280px; display: flex; flex-direction: column; min-height: 0; border: 1px solid #808080; background: #d4d0c8; flex-shrink: 0; }
+  #ss-tools, #ss-tools2 { display: flex; align-items: center; gap: 3px; padding: 2px 4px; border-bottom: 1px solid #808080; }
+  #ss-tools select { font: inherit; border: 1px solid #7f9db9; background: #fff; max-width: 110px; }
+  #ss-tools input[type=number] { width: 42px; font: inherit; border: 1px solid #7f9db9; }
+  #ss-tools input[type=color] { width: 28px; height: 22px; padding: 0; border: 1px solid #7f9db9; background: #fff; }
+  #ss-tools2 .btn { min-width: 0; flex: 1; padding: 2px 4px; }
+  #ss-grid-wrap { flex: 1; overflow: auto; background: #fff; min-height: 0; }
+  #ss-grid { border-collapse: collapse; table-layout: fixed; width: 100%; font-family: Tahoma, "Segoe UI", sans-serif; font-size: 11px; }
+  #ss-grid th, #ss-grid td { border: 1px solid #c0beb8; padding: 0; text-align: center; font-weight: normal; }
+  #ss-grid th { background: #f0eeec; color: #000; height: 20px; }
+  #ss-grid td { height: 22px; background: #fff; }
+  .ss-input { width: 100%; height: 21px; border: 0; outline: none; padding: 1px 3px; font: inherit; color: #000; background: transparent; user-select: text; }
+  .ss-cell-selected .ss-input { outline: 2px solid #0a246a; outline-offset: -2px; }
+  #ss-status { padding: 2px 4px; border-top: 1px solid #808080; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ss-list { max-height: 140px; overflow: auto; border: 1px solid #7f9db9; background: #fff; margin-bottom: 8px; }
+  .ss-list-item { display: flex; align-items: center; gap: 6px; padding: 2px 4px; border-bottom: 1px solid #eee; }
+  .ss-list-item span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .ss-list-item .btn { min-width: 0; padding: 1px 6px; }
+  .ss-error { color: #b00; min-height: 16px; margin: 4px 0; }
+  .tbtn.active { border-color: #808080 #fff #fff #808080; background: #e6e3df; }
+  body.theme-vscode-dark #spreadsheet { background: #252526; border-color: #3c3c3c; }
+  body.theme-vscode-dark #ss-tools,
+  body.theme-vscode-dark #ss-tools2 { border-bottom-color: #3c3c3c; }
+  body.theme-vscode-dark #ss-tools select,
+  body.theme-vscode-dark #ss-tools input[type=number],
+  body.theme-vscode-dark #ss-tools input[type=color] { background: #1e1e1e; color: #d4d4d4; border-color: #3c3c3c; }
+  body.theme-vscode-dark #ss-grid-wrap { background: #1e1e1e; }
+  body.theme-vscode-dark #ss-grid th,
+  body.theme-vscode-dark #ss-grid td { border-color: #3c3c3c; }
+  body.theme-vscode-dark #ss-grid th { background: #252526; color: #d4d4d4; }
+  body.theme-vscode-dark #ss-grid td { background: #1e1e1e; }
+  body.theme-vscode-dark .ss-input { color: #d4d4d4; }
+  body.theme-vscode-dark .ss-cell-selected .ss-input { outline-color: #569cd6; }
+  body.theme-vscode-dark #ss-status { border-top-color: #3c3c3c; }
+  body.theme-vscode-dark .ss-list { background: #1e1e1e; border-color: #3c3c3c; }
+  body.theme-vscode-dark .ss-list-item { border-bottom-color: #2d2d30; }
+  body.theme-vscode-dark .ss-error { color: #f14c4c; }
+  body.theme-vscode-dark .tbtn.active { background: #094771; border-color: #094771; color: #fff; }
 </style>
 </head>
 <body>
@@ -191,6 +308,7 @@
           <textarea id="codeta" spellcheck="false" autocomplete="off" wrap="off"></textarea>
         </div>
       </div>
+      <div class="split-h" id="split-bottom" title="Drag to resize debug pane"></div>
       <div id="bottom">
         <div id="bottom-tabs">
           <div class="btabs active" data-pane="immediate">Immediate</div>
@@ -211,6 +329,30 @@
           <div class="bpane" id="bp-callstack"><div id="cs-list"></div></div>
         </div>
       </div>
+    </div>
+    <div class="split-v" id="split-sheet" title="Drag to resize spreadsheet"></div>
+    <div id="spreadsheet">
+      <div class="pane-title">Spreadsheet</div>
+      <div id="ss-tools">
+        <select id="ss-font" title="Font">
+          <option>Tahoma</option>
+          <option>Segoe UI</option>
+          <option>Consolas</option>
+          <option>Arial</option>
+          <option>Times New Roman</option>
+        </select>
+        <input id="ss-font-size" type="number" min="8" max="24" value="11" title="Font size" />
+        <button class="tbtn" id="ss-bold" title="Bold"><b>B</b></button>
+        <button class="tbtn" id="ss-italic" title="Italic"><i>I</i></button>
+        <input id="ss-font-color" type="color" value="#000000" title="Font color" />
+        <input id="ss-fill-color" type="color" value="#ffffff" title="Fill color" />
+      </div>
+      <div id="ss-tools2">
+        <button class="btn" id="ss-names-btn">Named Ranges...</button>
+        <button class="btn" id="ss-tables-btn">Tables...</button>
+      </div>
+      <div id="ss-grid-wrap"></div>
+      <div id="ss-status">A1</div>
     </div>
   </div>
   <div id="statusbar">
@@ -1414,6 +1556,14 @@ const VBA = (function () {
     return null;
   }
 
+  function worksheetEntry(rt, arg) {
+    const docs = Array.from(rt.mods.values()).filter(e => e.kind === "doc" && e.name.toLowerCase() !== "thisworkbook");
+    if (arg === undefined) return docs[0] || null;
+    if (typeof arg === "string" && !/^\d+$/.test(arg.trim())) return docs.find(e => e.name.toLowerCase() === arg.trim().toLowerCase()) || null;
+    const idx = intRound(toNum(arg));
+    return docs[idx - 1] || null;
+  }
+
   function makeProcEnv(rt, modEntry, proc, args) {
     const scope = {
       vars: new Map(), parent: modEntry ? modEntry.env : rt.immEnv, rt,
@@ -1505,6 +1655,18 @@ const VBA = (function () {
     return 12;
   }
 
+  let cellProvider = null;
+  function setCellProvider(fn) { cellProvider = fn; }
+  function rangeColName(col) { let s = ""; while (col) { const r = (col - 1) % 26; s = String.fromCharCode(65 + r) + s; col = Math.floor((col - 1) / 26); } return s; }
+  function makeRange(sheet, address) {
+    return { __vba: "object", __cls: "Range", sheet, address: String(address || "A1").toUpperCase().replace(/\$/g, "") };
+  }
+  function rangeText(range) {
+    if (!cellProvider) return "";
+    const v = cellProvider(range.sheet ? range.sheet.name : null, range.address);
+    return v === undefined || v === null ? "" : toStr(v);
+  }
+
   // ---------- member resolution ----------
   function* memberGet(objv, name, env, rt) {
     const nameL = name.toLowerCase();
@@ -1514,6 +1676,15 @@ const VBA = (function () {
     }
     if (objv.__cls === "Debug") {
       if (nameL === "print" || nameL === "assert") return undefined;
+      throw new VBError(438, "Object doesn't support this property or method: " + name);
+    }
+    if (objv.__cls === "Document") {
+      if (nameL === "name") return objv.entry.name;
+      throw new VBError(438, "Object doesn't support this property or method: " + name);
+    }
+    if (objv.__cls === "Range") {
+      if (nameL === "text" || nameL === "value" || nameL === "value2") return rangeText(objv);
+      if (nameL === "address") return objv.address;
       throw new VBError(438, "Object doesn't support this property or method: " + name);
     }
     if (objv.__cls === "Err") {
@@ -1988,6 +2159,8 @@ const VBA = (function () {
     if (typeof b === "function") return b([], rt);
     if (nameL === "err") return { __vba: "object", __cls: "Err" };
     if (nameL === "debug") return { __vba: "object", __cls: "Debug" };
+    const doc = env.rt && env.rt.mods.get(nameL);
+    if (doc && doc.kind === "doc") return { __vba: "object", __cls: "Document", entry: doc };
     const pe = findProcEntry(rt, nameL, env.moduleName);
     if (pe) {
       if (pe.proc.kind === "sub") throw new VBError(0, "Expected Function or Property", true);
@@ -2017,6 +2190,17 @@ const VBA = (function () {
         if (isObjV(v)) return yield* memberCall(v, "item", args, env, rt);
         if (args.length === 0) return v;
         throw new VBError(13, "Type mismatch");
+      }
+      if (nameL === "sheet" || nameL === "sheets" || nameL === "worksheets") {
+        const entry = worksheetEntry(rt, args[0]);
+        if (!entry) throw new VBError(9, "Subscript out of range");
+        return { __vba: "object", __cls: "Document", entry };
+      }
+      if (nameL === "range") return makeRange(null, args.length ? args[0] : "A1");
+      if (nameL === "cells") {
+        const row = args.length ? intRound(toNum(args[0])) : 1, col = args.length > 1 ? intRound(toNum(args[1])) : 1;
+        if (row < 1 || col < 1) throw new VBError(9, "Subscript out of range");
+        return makeRange(null, rangeColName(col) + row);
       }
       const b = BUILTINS[nameL];
       if (b === null && HOST_FUNCS.has(nameL)) {
@@ -2076,6 +2260,20 @@ const VBA = (function () {
 
   function* memberCall(objv, name, args, env, rt) {
     const nameL = name.toLowerCase();
+    if (objv.__cls === "Document") {
+      if (nameL === "range") return makeRange(objv.entry, args.length ? args[0] : "A1");
+      if (nameL === "cells") {
+        const row = args.length ? intRound(toNum(args[0])) : 1, col = args.length > 1 ? intRound(toNum(args[1])) : 1;
+        if (row < 1 || col < 1) throw new VBError(9, "Subscript out of range");
+        return makeRange(objv.entry, rangeColName(col) + row);
+      }
+      if (nameL === "select" || nameL === "activate") return undefined;
+      throw new VBError(438, "Object doesn't support this property or method: " + name);
+    }
+    if (objv.__cls === "Range") {
+      if (nameL === "select") return undefined;
+      throw new VBError(438, "Object doesn't support this property or method: " + name);
+    }
     if (objv.__cls === "Collection") {
       if (nameL === "item") return collItem(objv, args);
       if (nameL === "count") return objv.items.length;
@@ -2816,11 +3014,13 @@ const VBA = (function () {
     for (const k of BUILTIN_NAMES) known.add(k.toLowerCase());
     for (const k of Object.keys(BUILTIN_CONSTS)) known.add(k.toLowerCase());
     known.add("debug"); known.add("err"); known.add("me"); known.add("print");
+    known.add("sheet"); known.add("sheets"); known.add("worksheets");
+    known.add("range"); known.add("cells");
     for (const m of mods) {
       for (const p of m.procs) known.add(p.name.toLowerCase());
       for (const v of m.vars) known.add(v.name.toLowerCase());
       for (const c of m.consts) known.add(c.name.toLowerCase());
-      if (m.kind === "class") known.add(m.name.toLowerCase());
+      if (m.kind === "class" || m.kind === "doc") known.add(m.name.toLowerCase());
     }
     for (const m of mods) {
       if (m.kind === "class") for (const p of m.procs) known.add(p.name.toLowerCase());
@@ -2912,7 +3112,7 @@ const VBA = (function () {
   return {
     VBError, ParseError, ExitSignal, GotoSignal, ReturnSignal,
     tokenizeModule, parseModule, parseStatements, parseExpressionText,
-    createRuntime, makeFrameGen, makeFrameFromEvent, immediateGen, runSync,
+    createRuntime, makeFrameGen, makeFrameFromEvent, immediateGen, runSync, setCellProvider,
     execProcBody,
     compileCheck, fmtDisplay, typeNameOf,
     BUILTIN_NAMES, BUILTIN_CONSTS,
@@ -2926,9 +3126,23 @@ if (typeof window !== "undefined") window.VBA = VBA;
 "use strict";
 
 /* ---------- options & state ---------- */
-const Options = { autoCapitalize: true, tabWidth: 4, fontSize: 13 };
+const Options = { autoCapitalize: true, autoComplete: true, tabWidth: 4, fontSize: 13, theme: "classic" };
 try { Object.assign(Options, JSON.parse(localStorage.getItem("vbawebide.options") || "{}")); } catch (e) { }
 function saveOptions() { localStorage.setItem("vbawebide.options", JSON.stringify(Options)); }
+function applyTheme() {
+  const dark = Options.theme === "vscode-dark";
+  document.body.classList.toggle("theme-vscode-dark", dark);
+  const button = $("tb-theme");
+  if (button) {
+    button.title = dark ? "Switch to Classic theme" : "Switch to VS Code Dark theme";
+    button.setAttribute("aria-pressed", String(dark));
+  }
+}
+function toggleTheme() {
+  Options.theme = Options.theme === "vscode-dark" ? "classic" : "vscode-dark";
+  saveOptions();
+  applyTheme();
+}
 
 const Project = { modules: [], active: null };
 const Breakpoints = new Set(); // "modname:line"
@@ -2945,7 +3159,7 @@ const codeta = $("codeta"), codepre = $("codepre"), gutterInner = $("gutter-inne
 const hlayers = $("hlayers"), edscroll = $("edscroll");
 
 function activeModule() { return Project.modules.find(m => m.name === Project.active) || null; }
-function modByName(n) { return Project.modules.find(m => m.name === n); }
+function modByName(n) { const ln = String(n).toLowerCase(); return Project.modules.find(m => m.name.toLowerCase() === ln) || null; }
 
 /* ---------- module kind helpers ---------- */
 function fileExtFor(m) { return m.kind === "class" ? ".cls" : ".bas"; }
@@ -3156,6 +3370,21 @@ codeta.addEventListener("scroll", syncScroll);
 codeta.addEventListener("click", updateStatusPos);
 codeta.addEventListener("keyup", updateStatusPos);
 codeta.addEventListener("keydown", (e) => {
+  if (acDiv) {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const delta = e.key === "ArrowDown" ? 1 : -1;
+      acDiv._idx = (acDiv._idx + delta + acDiv._items.length) % acDiv._items.length;
+      highlightComplete();
+      return;
+    }
+    if (e.key === "Enter" || e.key === "Tab") {
+      e.preventDefault();
+      applyComplete(acDiv._items[acDiv._idx], acDiv._prefix, acDiv._pos);
+      return;
+    }
+    if (e.key === "Escape") { e.preventDefault(); closeAutocomplete(); return; }
+  }
   if (e.key === "Tab") {
     e.preventDefault();
     const s = codeta.selectionStart, en = codeta.selectionEnd;
@@ -3319,12 +3548,21 @@ const MEMBER_MAP = {
   err: ["Clear", "Description", "Number", "Raise", "Source"],
   debug: ["Assert", "Print"],
 };
+const EXCEL_MEMBER_MAP = {
+  sheets: ["Name", "Range", "Cells", "Select", "Activate"],
+  worksheets: ["Name", "Range", "Cells", "Select", "Activate"],
+  range: ["Address", "Text", "Value", "Value2", "Select"],
+  cells: ["Address", "Text", "Value", "Value2", "Select"],
+};
 function inferMembersBefore(text, pos) {
   // find "X." before pos and infer X's type
   const before = text.slice(0, pos);
-  const m = /([A-Za-z_]\w*)\.\w*$/.exec(before);
+  const m = /([A-Za-z_]\w*(?:\([^)]*\))?)\.\w*$/.exec(before);
   if (!m) return null;
-  const name = m[1].toLowerCase();
+  const call = /^([A-Za-z_]\w*)\((.*)\)$/.exec(m[1]);
+  const name = (call ? call[1] : m[1]).toLowerCase();
+  if (EXCEL_MEMBER_MAP[name]) return EXCEL_MEMBER_MAP[name];
+  if (call) return null;
   if (name === "err" || name === "debug") return MEMBER_MAP[name];
   const dm = new RegExp("\\b(?:dim|public|private)\\s+" + m[1].replace(/\W/g, "\\$&") + "\\s+as\\s+(?:new\\s+)?(\\w+)", "i").exec(text);
   if (dm) {
@@ -3334,26 +3572,34 @@ function inferMembersBefore(text, pos) {
     if (cm && cm.kind === "class") return procsOf(cm).map(p => p.name);
   }
   const pm = modByName(m[1]);
-  if (pm) return procsOf(pm).map(p => p.name);
+  if (pm) {
+    if (pm.kind === "doc") return pm.name.toLowerCase() === "thisworkbook" ? ["Name"] : ["Name", "Range", "Cells", "Select", "Activate"];
+    return procsOf(pm).map(p => p.name);
+  }
+  return null;
   return null;
 }
 function openAutocomplete(memberList) {
   const pos = codeta.selectionStart;
+  closeAutocomplete();
   let items;
   const dotCtx = memberList || inferMembersBefore(codeta.value, pos);
   let prefix = "";
-  if (dotCtx) { items = dotCtx; }
-  else {
+  if (dotCtx) {
+    items = dotCtx;
+    const dm = /[A-Za-z_]\w*(?:\([^)]*\))?\.([A-Za-z_]\w*)$/.exec(codeta.value.slice(0, pos));
+    prefix = dm ? dm[1] : "";
+  } else {
     const wm = /[A-Za-z_]\w*$/.exec(codeta.value.slice(0, pos));
     prefix = wm ? wm[0].toLowerCase() : "";
     items = [...VBA_KEYWORDS].map(w => w.charAt(0).toUpperCase() + w.slice(1));
     for (const b of (VBA.BUILTIN_NAMES || [])) items.push(b);
     for (const m of Project.modules) for (const p of procsOf(m)) items.push(p.name);
   }
-  items = [...new Set(items)].filter(w => w.toLowerCase().startsWith((dotCtx ? "" : prefix)));
+  items = [...new Set(items)].filter(w => w.toLowerCase().startsWith(prefix.toLowerCase()));
   items.sort();
   if (!items.length) return;
-  showCompleteList(items.slice(0, 40), dotCtx ? "" : prefix, pos);
+  showCompleteList(items.slice(0, 40), prefix, pos);
 }
 let acDiv = null;
 function closeAutocomplete() { if (acDiv) { acDiv.remove(); acDiv = null; } }
@@ -3375,7 +3621,15 @@ function showCompleteList(items, prefix, pos) {
   });
   edscroll.style.position = "relative";
   edscroll.appendChild(acDiv);
-  acDiv._items = items; acDiv._idx = 0;
+  acDiv._items = items; acDiv._idx = 0; acDiv._prefix = prefix; acDiv._pos = pos;
+}
+function highlightComplete() {
+  if (!acDiv) return;
+  Array.from(acDiv.children).forEach((d, i) => {
+    const selected = i === acDiv._idx;
+    d.style.background = selected ? "#0a246a" : "";
+    d.style.color = selected ? "#fff" : "";
+  });
 }
 function applyComplete(word, prefix, pos) {
   if (prefix) codeta.value = codeta.value.slice(0, pos - prefix.length) + word + codeta.value.slice(pos);
@@ -3387,6 +3641,12 @@ function applyComplete(word, prefix, pos) {
   renderEditor(); markDirty();
 }
 document.addEventListener("click", (e) => { if (acDiv && !acDiv.contains(e.target)) closeAutocomplete(); });
+codeta.addEventListener("input", () => {
+  if (!Options.autoComplete) { closeAutocomplete(); return; }
+  const before = codeta.value.slice(0, codeta.selectionStart);
+  if (/[A-Za-z0-9_.]$/.test(before)) openAutocomplete();
+  else closeAutocomplete();
+});
 
 /* ---------- project tree ---------- */
 function updateTree() {
@@ -4085,6 +4345,8 @@ function buildToolbar() {
   mk("\u25ce", "Clear All Breakpoints", clearBreakpoints);
   sep();
   mk("\u2261", "Immediate Window (Ctrl+G)", () => { showBottomPane("immediate"); $("imm-in").focus(); });
+  sep();
+  mk("\u25d0", "Switch to VS Code Dark theme", toggleTheme, "tb-theme");
   refreshToolbar();
 }
 function refreshToolbar() {
@@ -4246,6 +4508,8 @@ function openOptions() {
   d.innerHTML = '<div class="dlg-title"><span>Options</span><span class="x">\u00d7</span></div>' +
     '<div class="dlg-body">' +
     '<div class="chk"><input type="checkbox" id="opt-cap" ' + (Options.autoCapitalize ? "checked" : "") + " /><span>Auto-capitalize keywords (like the VBE)</span></div>" +
+    '<div class="chk"><input type="checkbox" id="opt-ac" ' + (Options.autoComplete ? "checked" : "") + " /><span>Enable code autocompletion</span></div>" +
+    '<div class="opt-row"><span>Theme:</span><select id="opt-theme"><option value="classic"' + (Options.theme !== "vscode-dark" ? " selected" : "") + '>Classic</option><option value="vscode-dark"' + (Options.theme === "vscode-dark" ? " selected" : "") + '>VS Code Dark</option></select></div>' +
     '<div class="opt-row"><span>Tab width:</span><input type="number" id="opt-tab" min="1" max="8" value="' + Options.tabWidth + '" /></div>' +
     '<div class="opt-row"><span>Editor font size:</span><input type="number" id="opt-font" min="9" max="24" value="' + Options.fontSize + '" /> px</div>' +
     "</div>";
@@ -4256,9 +4520,12 @@ function openOptions() {
   foot.querySelector("#opt-cancel").addEventListener("click", () => ov.remove());
   foot.querySelector("#opt-ok").addEventListener("click", () => {
     Options.autoCapitalize = d.querySelector("#opt-cap").checked;
+    Options.autoComplete = d.querySelector("#opt-ac").checked;
+    if (!Options.autoComplete) closeAutocomplete();
+    Options.theme = d.querySelector("#opt-theme").value === "vscode-dark" ? "vscode-dark" : "classic";
     Options.tabWidth = Math.max(1, Math.min(8, +d.querySelector("#opt-tab").value || 4));
     Options.fontSize = Math.max(9, Math.min(24, +d.querySelector("#opt-font").value || 13));
-    saveOptions(); renderEditor(); ov.remove();
+    saveOptions(); applyTheme(); renderEditor(); ov.remove();
   });
 }
 function openAbout() {
@@ -4328,6 +4595,28 @@ function importFile() {
     left.style.width = w + "px";
   });
   document.addEventListener("mouseup", () => { dragging = false; });
+})();
+(function () {
+  const split = $('split-bottom'), bottom = $('bottom');
+  let dragging = false, startY = 0, startHeight = 0;
+  split.addEventListener('mousedown', e => { dragging = true; startY = e.clientY; startHeight = bottom.offsetHeight; e.preventDefault(); });
+  document.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const max = Math.max(80, $('center').clientHeight - 120);
+    bottom.style.height = Math.max(80, Math.min(max, startHeight + startY - e.clientY)) + 'px';
+  });
+  document.addEventListener('mouseup', () => { dragging = false; });
+})();
+(function () {
+  const split = $('split-sheet'), sheet = $('spreadsheet');
+  let dragging = false, startX = 0, startWidth = 0;
+  split.addEventListener('mousedown', e => { dragging = true; startX = e.clientX; startWidth = sheet.offsetWidth; e.preventDefault(); });
+  document.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const max = Math.max(280, $('main').clientWidth - $('left').offsetWidth - 340);
+    sheet.style.width = Math.max(280, Math.min(max, startWidth + startX - e.clientX)) + 'px';
+  });
+  document.addEventListener('mouseup', () => { dragging = false; });
 })();
 
 /* ---------- sample project ---------- */
@@ -4565,6 +4854,152 @@ End Sub
   ];
 }
 
+const SS_ROWS = 20, SS_COLS = 8;
+const Spreadsheet = { cells: {}, names: [], tables: [] };
+try { Object.assign(Spreadsheet, JSON.parse(localStorage.getItem('vbawebide.spreadsheet') || '{}')); } catch (e) { }
+const ssInputs = new Map(), ssCellEls = new Map();
+let ssSelection = { anchor: { row: 1, col: 0 }, focus: { row: 1, col: 0 } };
+function saveSpreadsheet() { localStorage.setItem('vbawebide.spreadsheet', JSON.stringify({ cells: Spreadsheet.cells, names: Spreadsheet.names, tables: Spreadsheet.tables })); }
+function ssColName(col) { let s = ''; col++; while (col) { const r = (col - 1) % 26; s = String.fromCharCode(65 + r) + s; col = Math.floor((col - 1) / 26); } return s; }
+function ssKey(row, col) { return ssColName(col) + row; }
+function ssCell(key) { if (!Spreadsheet.cells[key]) Spreadsheet.cells[key] = { value: '' }; return Spreadsheet.cells[key]; }
+function ssParseRef(ref) {
+  const m = /^\$?([A-Za-z]{1,3})\$?(\d+)(?::\$?([A-Za-z]{1,3})\$?(\d+))?$/.exec(String(ref).trim());
+  if (!m) return null;
+  const col = (s) => { let n = 0; for (const ch of s.toUpperCase()) n = n * 26 + ch.charCodeAt(0) - 64; return n - 1; };
+  const a = { row: +m[2], col: col(m[1]) };
+  const b = m[3] ? { row: +m[4], col: col(m[3]) } : { ...a };
+  const start = { row: Math.min(a.row, b.row), col: Math.min(a.col, b.col) };
+  const end = { row: Math.max(a.row, b.row), col: Math.max(a.col, b.col) };
+  if (start.row < 1 || end.row > SS_ROWS || start.col < 0 || end.col >= SS_COLS) return null;
+  const refText = ssKey(start.row, start.col) + (start.row === end.row && start.col === end.col ? '' : ':' + ssKey(end.row, end.col));
+  return { start, end, ref: refText };
+}
+function ssSelectedBounds() {
+  const a = ssSelection.anchor, b = ssSelection.focus;
+  return { start: { row: Math.min(a.row, b.row), col: Math.min(a.col, b.col) }, end: { row: Math.max(a.row, b.row), col: Math.max(a.col, b.col) } };
+}
+function ssApplyCellStyle(key) {
+  const input = ssInputs.get(key); if (!input) return;
+  const c = Spreadsheet.cells[key] || {};
+  input.style.fontFamily = c.fontFamily || '';
+  input.style.fontSize = c.fontSize ? c.fontSize + 'px' : '';
+  input.style.fontWeight = c.bold ? 'bold' : '';
+  input.style.fontStyle = c.italic ? 'italic' : '';
+  input.style.color = c.color || '';
+  input.style.backgroundColor = c.fill || '';
+}
+function ssUpdateSelection() {
+  const b = ssSelectedBounds();
+  ssCellEls.forEach(td => td.classList.remove('ss-cell-selected'));
+  for (let r = b.start.row; r <= b.end.row; r++) for (let c = b.start.col; c <= b.end.col; c++) {
+    const td = ssCellEls.get(ssKey(r, c)); if (td) td.classList.add('ss-cell-selected');
+  }
+  const label = b.start.row === b.end.row && b.start.col === b.end.col ? ssKey(b.start.row, b.start.col) : ssKey(b.start.row, b.start.col) + ':' + ssKey(b.end.row, b.end.col);
+  $('ss-status').textContent = label;
+  const c = Spreadsheet.cells[ssKey(b.start.row, b.start.col)] || {};
+  $('ss-font').value = c.fontFamily || 'Tahoma';
+  $('ss-font-size').value = c.fontSize || 11;
+  $('ss-bold').classList.toggle('active', !!c.bold);
+  $('ss-italic').classList.toggle('active', !!c.italic);
+  $('ss-font-color').value = c.color || '#000000';
+  $('ss-fill-color').value = c.fill || '#ffffff';
+}
+function ssSelectCell(row, col) { ssSelection = { anchor: { row, col }, focus: { row, col } }; ssUpdateSelection(); }
+function ssSelectRef(ref) { const p = ssParseRef(ref); if (!p) return; ssSelection = { anchor: p.start, focus: p.end }; ssUpdateSelection(); }
+function ssApplyFormat(prop, value) {
+  const b = ssSelectedBounds();
+  for (let r = b.start.row; r <= b.end.row; r++) for (let c = b.start.col; c <= b.end.col; c++) {
+    const key = ssKey(r, c), cell = ssCell(key); cell[prop] = value; ssApplyCellStyle(key);
+  }
+  saveSpreadsheet();
+}
+function ssRenderGrid() {
+  const table = document.createElement('table'); table.id = 'ss-grid';
+  const thead = document.createElement('thead'), headRow = document.createElement('tr');
+  headRow.appendChild(document.createElement('th'));
+  for (let c = 0; c < SS_COLS; c++) { const th = document.createElement('th'); th.textContent = ssColName(c); headRow.appendChild(th); }
+  thead.appendChild(headRow); table.appendChild(thead);
+  const tbody = document.createElement('tbody');
+  for (let r = 1; r <= SS_ROWS; r++) {
+    const tr = document.createElement('tr'), rh = document.createElement('th'); rh.textContent = r; tr.appendChild(rh);
+    for (let c = 0; c < SS_COLS; c++) {
+      const key = ssKey(r, c), td = document.createElement('td'), input = document.createElement('input');
+      input.type = 'text'; input.className = 'ss-input'; input.dataset.key = key; input.value = (Spreadsheet.cells[key] || {}).value || '';
+      input.addEventListener('input', () => { ssCell(key).value = input.value; saveSpreadsheet(); });
+      input.addEventListener('focus', () => ssSelectCell(r, c));
+      input.addEventListener('click', () => ssSelectCell(r, c));
+      td.appendChild(input); tr.appendChild(td); ssInputs.set(key, input); ssCellEls.set(key, td); ssApplyCellStyle(key);
+    }
+    tbody.appendChild(tr);
+  }
+  table.appendChild(tbody); $('ss-grid-wrap').appendChild(table);
+}
+function ssOpenManager(kind) {
+  const names = kind === 'names', ov = document.createElement('div'), d = document.createElement('div');
+  ov.className = 'dlg-overlay'; d.className = 'dlg';
+  d.innerHTML = '<div class=dlg-title><span>' + (names ? 'Named Ranges' : 'Tables') + '</span><span class=x>\u00d7</span></div>' +
+    '<div class=dlg-body><div class=ss-list data-list></div>' +
+    '<div class=opt-row><span>Name:</span><input type=text data-name></div>' +
+    '<div class=opt-row><span>Refers to:</span><input type=text data-ref placeholder=A1:B2></div>' +
+    (names ? '' : '<div class=opt-row><span>Headers:</span><input type=text data-headers placeholder=Optional,comma-separated></div>') +
+    '<div class=ss-error data-error></div></div>';
+  const foot = document.createElement('div'); foot.className = 'dlg-foot';
+  const addBtn = document.createElement('button'); addBtn.className = 'btn default'; addBtn.textContent = 'Add';
+  const closeBtn = document.createElement('button'); closeBtn.className = 'btn'; closeBtn.textContent = 'Close';
+  foot.appendChild(addBtn); foot.appendChild(closeBtn); d.appendChild(foot); ov.appendChild(d); $('dialogs').appendChild(ov);
+  const list = d.querySelector('[data-list]'), nameInput = d.querySelector('[data-name]'), refInput = d.querySelector('[data-ref]'), headersInput = d.querySelector('[data-headers]'), error = d.querySelector('[data-error]');
+  const items = () => names ? Spreadsheet.names : Spreadsheet.tables;
+  const render = () => {
+    list.innerHTML = ''; const arr = items();
+    if (!arr.length) { const empty = document.createElement('div'); empty.className = 'ss-list-item'; empty.textContent = names ? 'No named ranges' : 'No tables'; list.appendChild(empty); return; }
+    arr.forEach((item, index) => {
+      const row = document.createElement('div'); row.className = 'ss-list-item';
+      const label = document.createElement('span'); label.textContent = item.name + ' = ' + item.ref + (item.headers && item.headers.length ? ' - ' + item.headers.join(', ') : '');
+      const select = document.createElement('button'); select.className = 'btn'; select.textContent = 'Select'; select.addEventListener('click', () => { ov.remove(); ssSelectRef(item.ref); });
+      const remove = document.createElement('button'); remove.className = 'btn'; remove.textContent = 'Remove'; remove.addEventListener('click', () => { items().splice(index, 1); saveSpreadsheet(); render(); });
+      row.appendChild(label); row.appendChild(select); row.appendChild(remove); list.appendChild(row);
+    });
+  };
+  const add = () => {
+    const name = nameInput.value.trim(), parsed = ssParseRef(refInput.value);
+    error.textContent = '';
+    if (!/^[A-Za-z_]\w*$/.test(name)) { error.textContent = 'Enter a valid name.'; return; }
+    if (ssParseRef(name)) { error.textContent = 'Name cannot be a cell reference.'; return; }
+    if (!parsed) { error.textContent = 'Enter a valid cell or range within the sheet.'; return; }
+    if (items().some(x => x.name.toLowerCase() === name.toLowerCase())) { error.textContent = 'That name already exists.'; return; }
+    if (names) items().push({ name, ref: parsed.ref });
+    else {
+      let headers = [];
+      if (headersInput && headersInput.value.trim()) headers = headersInput.value.split(',').map(s => s.trim()).filter(Boolean);
+      else for (let c = parsed.start.col; c <= parsed.end.col; c++) headers.push((Spreadsheet.cells[ssKey(parsed.start.row, c)] || {}).value || ssColName(c));
+      items().push({ name, ref: parsed.ref, headers });
+    }
+    saveSpreadsheet(); render(); nameInput.value = ''; refInput.value = ''; if (headersInput) headersInput.value = ''; nameInput.focus();
+  };
+  addBtn.addEventListener('click', add); closeBtn.addEventListener('click', () => ov.remove()); d.querySelector('.x').addEventListener('click', () => ov.remove());
+  d.addEventListener('keydown', e => { if (e.key === 'Escape') ov.remove(); else if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); add(); } });
+  render(); nameInput.focus();
+}
+function initSpreadsheet() {
+  VBA.setCellProvider((sheetName, address) => {
+    const p = ssParseRef(address);
+    if (!p) return '';
+    const cell = Spreadsheet.cells[ssKey(p.start.row, p.start.col)];
+    return cell ? cell.value : '';
+  });
+  ssRenderGrid();
+  $('ss-names-btn').addEventListener('click', () => ssOpenManager('names'));
+  $('ss-tables-btn').addEventListener('click', () => ssOpenManager('tables'));
+  $('ss-font').addEventListener('change', e => ssApplyFormat('fontFamily', e.target.value));
+  $('ss-font-size').addEventListener('change', e => { const n = Math.max(8, Math.min(24, +e.target.value || 11)); e.target.value = n; ssApplyFormat('fontSize', n); });
+  $('ss-bold').addEventListener('click', () => { const c = Spreadsheet.cells[ssKey(ssSelection.anchor.row, ssSelection.anchor.col)] || {}; ssApplyFormat('bold', !c.bold); ssUpdateSelection(); });
+  $('ss-italic').addEventListener('click', () => { const c = Spreadsheet.cells[ssKey(ssSelection.anchor.row, ssSelection.anchor.col)] || {}; ssApplyFormat('italic', !c.italic); ssUpdateSelection(); });
+  $('ss-font-color').addEventListener('input', e => ssApplyFormat('color', e.target.value));
+  $('ss-fill-color').addEventListener('input', e => ssApplyFormat('fill', e.target.value));
+  ssSelectCell(1, 0);
+}
+
 /* ---------- boot ---------- */
 function refreshAll() {
   buildMenus();
@@ -4575,6 +5010,8 @@ function refreshAll() {
 function boot() {
   loadProject();
   buildToolbar();
+  applyTheme();
+  initSpreadsheet();
   const m = modByName(Project.active) || Project.modules[0];
   Project.active = m ? m.name : null;
   codeta.value = m ? m.code : "";

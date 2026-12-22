@@ -1548,6 +1548,14 @@ const VBA = (function () {
     return null;
   }
 
+  function worksheetEntry(rt, arg) {
+    const docs = Array.from(rt.mods.values()).filter(e => e.kind === "doc" && e.name.toLowerCase() !== "thisworkbook");
+    if (arg === undefined) return docs[0] || null;
+    if (typeof arg === "string" && !/^\d+$/.test(arg.trim())) return docs.find(e => e.name.toLowerCase() === arg.trim().toLowerCase()) || null;
+    const idx = intRound(toNum(arg));
+    return docs[idx - 1] || null;
+  }
+
   function makeProcEnv(rt, modEntry, proc, args) {
     const scope = {
       vars: new Map(), parent: modEntry ? modEntry.env : rt.immEnv, rt,
@@ -2173,6 +2181,11 @@ const VBA = (function () {
         if (isObjV(v)) return yield* memberCall(v, "item", args, env, rt);
         if (args.length === 0) return v;
         throw new VBError(13, "Type mismatch");
+      }
+      if (nameL === "sheet" || nameL === "sheets" || nameL === "worksheets") {
+        const entry = worksheetEntry(rt, args[0]);
+        if (!entry) throw new VBError(9, "Subscript out of range");
+        return { __vba: "object", __cls: "Document", entry };
       }
       const b = BUILTINS[nameL];
       if (b === null && HOST_FUNCS.has(nameL)) {
@@ -2976,6 +2989,7 @@ const VBA = (function () {
     for (const k of BUILTIN_NAMES) known.add(k.toLowerCase());
     for (const k of Object.keys(BUILTIN_CONSTS)) known.add(k.toLowerCase());
     known.add("debug"); known.add("err"); known.add("me"); known.add("print");
+    known.add("sheet"); known.add("sheets"); known.add("worksheets");
     for (const m of mods) {
       for (const p of m.procs) known.add(p.name.toLowerCase());
       for (const v of m.vars) known.add(v.name.toLowerCase());

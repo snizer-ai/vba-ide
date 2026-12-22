@@ -3038,7 +3038,7 @@ const codeta = $("codeta"), codepre = $("codepre"), gutterInner = $("gutter-inne
 const hlayers = $("hlayers"), edscroll = $("edscroll");
 
 function activeModule() { return Project.modules.find(m => m.name === Project.active) || null; }
-function modByName(n) { return Project.modules.find(m => m.name === n); }
+function modByName(n) { const ln = String(n).toLowerCase(); return Project.modules.find(m => m.name.toLowerCase() === ln) || null; }
 
 /* ---------- module kind helpers ---------- */
 function fileExtFor(m) { return m.kind === "class" ? ".cls" : ".bas"; }
@@ -3442,7 +3442,11 @@ function inferMembersBefore(text, pos) {
     if (cm && cm.kind === "class") return procsOf(cm).map(p => p.name);
   }
   const pm = modByName(m[1]);
-  if (pm) return procsOf(pm).map(p => p.name);
+  if (pm) {
+    if (pm.kind === "doc") return ["Name"];
+    return procsOf(pm).map(p => p.name);
+  }
+  return null;
   return null;
 }
 function openAutocomplete(memberList) {

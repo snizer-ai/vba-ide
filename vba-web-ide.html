@@ -1589,6 +1589,10 @@ const VBA = (function () {
       if (nameL === "print" || nameL === "assert") return undefined;
       throw new VBError(438, "Object doesn't support this property or method: " + name);
     }
+    if (objv.__cls === "Document") {
+      if (nameL === "name") return objv.entry.name;
+      throw new VBError(438, "Object doesn't support this property or method: " + name);
+    }
     if (objv.__cls === "Err") {
       if (nameL === "number") return rt.err.Number;
       if (nameL === "description") return rt.err.Description;
@@ -2061,6 +2065,8 @@ const VBA = (function () {
     if (typeof b === "function") return b([], rt);
     if (nameL === "err") return { __vba: "object", __cls: "Err" };
     if (nameL === "debug") return { __vba: "object", __cls: "Debug" };
+    const doc = env.rt && env.rt.mods.get(nameL);
+    if (doc && doc.kind === "doc") return { __vba: "object", __cls: "Document", entry: doc };
     const pe = findProcEntry(rt, nameL, env.moduleName);
     if (pe) {
       if (pe.proc.kind === "sub") throw new VBError(0, "Expected Function or Property", true);
@@ -2893,7 +2899,7 @@ const VBA = (function () {
       for (const p of m.procs) known.add(p.name.toLowerCase());
       for (const v of m.vars) known.add(v.name.toLowerCase());
       for (const c of m.consts) known.add(c.name.toLowerCase());
-      if (m.kind === "class") known.add(m.name.toLowerCase());
+      if (m.kind === "class" || m.kind === "doc") known.add(m.name.toLowerCase());
     }
     for (const m of mods) {
       if (m.kind === "class") for (const p of m.procs) known.add(p.name.toLowerCase());
